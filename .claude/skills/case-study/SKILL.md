@@ -94,7 +94,7 @@ Use the shared classes from `style.css` so the case looks like the others:
 8. Timeline ending at the real current state.
 9. Materials: talks, the employer's public case, notes.
 
-Add the case to the homepage list (`index.html`, `a.project-row`), renumbering the rows after it. The list is reverse-chronological by the project's end (or by its latest phase if it's still running), not by importance.
+Add the case to the homepage list (`index.html`, `a.project-row`), renumbering the rows after it. The row's title and subtitle are exactly the case's `h1` and `case-lead` (both languages); `scripts/check_site.py` fails if they drift, so edit the case and copy, never write a separate homepage blurb. The list is reverse-chronological by the project's end (or by its latest phase if it's still running), not by importance.
 
 ## Bilingual and technical rules
 

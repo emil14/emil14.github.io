@@ -49,6 +49,17 @@ for path in pages:
         if fragment not in page.ids:
             errors.append(f"{path}: unknown #{fragment}")
 
+import re
+home = (ROOT / "index.html").read_text()
+for slug, row in re.findall(r'<a class="project-row" href="projects/([^/]+)/">(.*?)</a>', home, re.S):
+    case = (ROOT / "projects" / slug / "index.html").read_text()
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", case, re.S).group(1)
+    lead = re.search(r'<p class="case-lead"[^>]*data-en="([^"]*)"', case)
+    if h1 not in row:
+        errors.append(f"index.html: {slug} title differs from the case h1")
+    if lead and f'data-en="{lead.group(1)}"' not in row:
+        errors.append(f"index.html: {slug} subtitle differs from the case lead")
+
 contact = (ROOT / "contact/index.html").read_text()
 assert 'method="post"' in contact
 assert 'action="https://formsubmit.co/' in contact

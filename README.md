@@ -32,7 +32,7 @@ node --check script.js
 python3 scripts/check_site.py
 ```
 
-The static check covers internal links, assets, heading IDs, translation pairs and the form contract. Browser checks additionally cover page navigation without JavaScript, native POST and validation, mobile and desktop widths, and language/theme persistence. Intercepted form tests do not by themselves prove email delivery.
+The static check covers internal links, assets, heading IDs, translation pairs, the form contract and that each homepage project row repeats its case's title and lead. Browser checks additionally cover page navigation without JavaScript, native POST and validation, mobile and desktop widths, and language/theme persistence. Intercepted form tests do not by themselves prove email delivery.
 
 ## Deployment
 
