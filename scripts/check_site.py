@@ -22,6 +22,8 @@ class Page(HTMLParser):
             if attrs["id"] in self.ids:
                 errors.append(f"{self.path}: duplicate id {attrs['id']}")
             self.ids.add(attrs["id"])
+        if tag == "a" and attrs.get("href", "").startswith("http") and attrs.get("target") != "_blank":
+            errors.append(f"{self.path}: external link opens in the same tab: {attrs['href']}")
         if "data-en" in attrs and not attrs.get("data-ru"):
             errors.append(f"{self.path}: missing Russian translation")
         for key in ("href", "src"):
