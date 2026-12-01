@@ -8,6 +8,7 @@ function setLanguage(language) {
   root.lang = language === 'ru' ? 'ru' : 'en';
   const ru = root.lang === 'ru';
   document.querySelectorAll('[data-en]').forEach(element => { element.textContent = element.dataset[root.lang]; });
+  document.querySelectorAll('[data-alt-en]').forEach(image => { image.alt = image.dataset[ru ? 'altRu' : 'altEn']; });
   languageButton.innerHTML = ru ? 'RU <span>/ EN</span>' : 'EN <span>/ RU</span>';
   languageButton.setAttribute('aria-label', ru ? 'Switch to English' : 'Переключить на русский');
   themeButton.setAttribute('aria-label', ru ? 'Тёмная тема' : 'Dark theme');
