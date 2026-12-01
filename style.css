@@ -134,5 +134,4 @@ footer a:hover { color:var(--accent); }
 .media-figure figcaption { margin-top:10px; font-size:13px; color:var(--muted); }
 .code-figure pre { margin:0; padding:22px 24px; background:var(--panel); border-radius:6px; overflow-x:auto; font:13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; tab-size:4; color:var(--text); }
 .story-block > div > p + p { margin-top:14px; }
-.bio-photos { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:28px; }
-.bio-photos img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:6px; background:var(--panel); }
+.bio-banner { margin:0 0 8px; }
