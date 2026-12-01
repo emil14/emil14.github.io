@@ -52,7 +52,7 @@ for path in pages:
             errors.append(f"{path}: unknown #{fragment}")
 
 import re
-for page, prefix in (("index.html", "projects/"), ("open-source/index.html", "../projects/")):
+for page, prefix in (("projects/index.html", ""), ("open-source/index.html", "../projects/")):
   home = (ROOT / page).read_text()
   for slug, row in re.findall(r'<a class="project-row" href="' + prefix + r'([^/]+)/">(.*?)</a>', home, re.S):
     case = (ROOT / "projects" / slug / "index.html").read_text()
