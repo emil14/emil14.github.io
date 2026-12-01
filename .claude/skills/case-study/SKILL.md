@@ -20,6 +20,9 @@ Reference implementation: `projects/railway/index.html`. Older cases predate thi
 - Say each thing once. If a fact appears in a figure, a table and a paragraph, keep it in one place and refer to it.
 - Sentences that carry results: less text, more substance, flattering but neutral, no bragging. «Скоуп согласовывали в сентябре, а уже в октябре англоязычная версия принимала трафик на проде», not a paragraph about the launch.
 - No self-diminishing statements nobody asked about. "Не трогая клиенты", "только бэкенд", "мы не переписывали X" tell the reader that less was done. If keeping something was a real decision, state it positively with the reason ("транспорт сохранили везде, где это было возможно"); otherwise leave it out.
+- No project status lines: "development is on pause", "has not reached production adoption", "currently on pause". Most side projects are inactive and the reader doesn't need to be told. The years in `project-years` already say when it happened.
+- Don't name things in a way that shrinks them: "app for a security platform", not "admin panel"; "contributed to GoFBP", not "3 merged PRs". A count that sounds small undersells; leave it out instead of rounding it up.
+- Show, don't brag. The strongest fact should be visible early (first section, a screenshot), but phrased as a plain fact. "He thanks me by name in the README" in a lead is cringe; the lead says "contributed to his Go implementation", and the README screenshot with a plain link does the rest.
 - Our own engineering voice. If the employer has a public case on the same project, don't retell it: pick what the tech lead saw and decided, and link to the employer's case for the rest.
 - Russian tech jargon the way practitioners speak it: субагент, скилл, харнес, PR, мерж, ревью, стенд, фича-фриз, роадмап, легаси, ноды, роутинг, джобы, воркеры, крон, драфты, фича-флаг, деплой, бэкенд, observability (in Latin letters). Don't translate terms engineers don't translate: «узлы» → «ноды», «маршрутизация» → «роутинг», «биллинговые задачи» → «платёжные джобы», «черновики» → «драфты», «выключатель» → «фича-флаг», «развёртывание» → «деплой», «наблюдаемость» → «observability», «ошибки сервера» → «ошибки на бэкенде». A bit of runglish is fine where it is how people talk («свапнули за один раз», not «заменили»). Keep Russian for ordinary words («задачи» of a roadmap stay «задачи»).
 - Name the object of an action in titles: «Переключение трафика за один вечер», not «Переключение за один вечер».
@@ -53,6 +56,8 @@ Reference implementation: `projects/railway/index.html`. Older cases predate thi
 - Show what happened after handover: where the codebase moved (e.g. the customer's GitLab, on infrastructure that was always theirs) and that the flow of changes kept going, with a number.
 - No interim or internal status figures (what was left on a given date, a sprint snapshot) in a finished case. Show the method instead (how the work was cut, what went first).
 - The employer's case may simplify ("всё за три месяца"); our case covers the real, wider scope and timeline. Don't copy the claim if the page tells a longer story.
+- Before drawing a diagram of a public project, look for its own media (the repo's `assets/`, docs, README GIFs). A real animation from the repo beats a home-made "simplified view"; a weak diagram reads as amateurish ("позорный пайплайн"). Credit it in the caption.
+- Proof screenshots (a README line, a chat message) get a caption that is just the link to the source («GoFBP README ↗», «Моррисон в Discord-сообществе FBP, апрель 2022 ↗»), not a sentence describing what's in the picture. Crop tightly to the message, 2× scale, no cursor or hover highlight.
 - Each screenshot answers one question, stated in a short title above it («Трафик переехал на новый игровой сервер», «Выходные на проде без ошибок сервера»); the caption under it says how to read it (what is on the axes, what is framed). Screenshots run the full width of the column; don't squeeze them into a half-width grid next to text.
 - Visual proof is welcome: screenshots the author made for the employer's public case (dashboards on the switchover evening, production graphs) can be reused. Every borrowed image gets an unobtrusive credit at the end of its caption with a link: «Иллюстрация из кейса Манараги». Keep the text around them superficial: what people and agents can see, not how the stack is wired.
 - Responsibilities in three or four short blocks: Архитектура / Управление командой / Работа с заказчиком ("удержание скоупа" is a good phrase). If the deliverable is a harness, give it its own column (Архитектура / Харнес / Команда / Заказчик) instead of burying it in architecture; keep each column to one or two sentences. The customer column shows closeness: contact with the founder and their team, meetings, interviews with their engineers, support after launch.
@@ -61,6 +66,12 @@ Reference implementation: `projects/railway/index.html`. Older cases predate thi
 - No operations or bureaucracy: what was or wasn't in requirements, compliance matrices, internal approval steps.
 - Small demo details don't belong (a single feature shown in a demo). Show the system and the decisions.
 - Links to Emil's own notes or talks are welcome, labelled as his: "Что я изучал по теме: мои конспекты".
+- Company context in a lead starts with the strongest sourced fact about the company, then the familiar one: «Авито — самый посещаемый сайт объявлений в мире (Similarweb, 2021) и главный классифайд в России».
+- Open-source and personal projects: `project-years` carries the real traction (years · stars · forks · contributors · community size), checked against GitHub and the Discord invite API, not "GitHub activity".
+- The idea and history of a project come from its own docs first (README, `vision.md`, `history.md` in the repo): the author already wrote down the ideology, mission and origin story there. Retell them compactly; don't reconstruct from memory.
+- Work on someone else's project (a translation, contributions to another author's library) links to the original (the book, the upstream repo), not only to Emil's fork or translation.
+- Small related items go into one case instead of thin separate rows: a book translation and contributions to the same author's implementation became one page, "Contributions to Flow-Based Programming".
+- Third-party recognition is the best proof: the upstream README thanking Emil, the author of a paradigm congratulating him on a chat. Find it in the primary source (GitHub, Discord, Telegram), pick the single most telling message, screenshot it and link that exact message. Check the message's author field, not a text match: a link to jpaulmorrison.com inside someone else's message is not a message from Morrison.
 
 ## What must not be published
 
@@ -94,7 +105,9 @@ Use the shared classes from `style.css` so the case looks like the others:
 8. Timeline ending at the real current state.
 9. Materials: talks, the employer's public case, notes.
 
-Add the case to the homepage list (`index.html`, `a.project-row`), renumbering the rows after it. The row's title and subtitle are exactly the case's `h1` and `case-lead` (both languages); `scripts/check_site.py` fails if they drift, so edit the case and copy, never write a separate homepage blurb. The list is reverse-chronological by the project's end (or by its latest phase if it's still running), not by importance.
+Add the case to its list, renumbering the rows after it: work projects and own products go to `projects/index.html` (the Projects tab), open-source work to `open-source/index.html`. The home page (`index.html`) is the About tab (hero, profile, career, bio) and has no project list. The row's title and subtitle are exactly the case's `h1` and `case-lead` (both languages); `scripts/check_site.py` fails if they drift on either list, so edit the case and copy, never write a separate blurb. Projects are reverse-chronological by the project's end (or by its latest phase if it's still running), not by importance. Open-source cases have `← Open source` back links and the Open source tab marked current.
+
+Short descriptors (career lines, row labels) say what the thing is for, not the stack or the migration: "Frontend · web app for Reach GNSS receivers", not "…, moved from AngularJS to Vue".
 
 ## Bilingual and technical rules
 
@@ -108,19 +121,24 @@ Add the case to the homepage list (`index.html`, `a.project-row`), renumbering t
 - Figures must read in both themes. Dashed borders and `--line`-coloured strokes almost vanish in the light theme; use `--accent` or `--muted` for anything that carries meaning, and check light-theme screenshots specifically. Comparisons (Было / Стало) are a real `<table>` with row headers and hairline rows, outside any grid-background figure: a table-like grid of boxes over the squared background is unreadable in the dark theme. Keep the grid background for diagrams only.
 - A standalone chart is centred, with its label and caption centred too. Leave extra space after a table that ends a section.
 - Small minimalist illustrations (dots on parallel lines, diverging branches) are welcome where they replace a paragraph. Build them from HTML or inline SVG with CSS variables, no text inside SVG (it shrinks on mobile); put labels in HTML.
-- Inline emphasis inside a paragraph is impossible with `data-en`/`data-ru` on the paragraph; make the emphasised phrase a heading (h3) or split into spans.
+- Inline emphasis inside a paragraph is impossible with `data-en`/`data-ru` on the paragraph; make the emphasised phrase a heading (h3) or split into spans. The same goes for inline links: put them in "Further reading" or make a figcaption that is itself the link (`<figcaption><a class="text-link" data-en=… data-ru=…>`).
+- External links open in a new tab: `target="_blank" rel="noopener"` on every `http(s)` link; `check_site.py` fails otherwise.
+- Several paragraphs in one `story-block` sit in its inner `<div>`; spacing between them comes from `.story-block > div > p + p`.
 
 ## Process
 
 1. Research before writing, and go wide: the good material is in the author's own messages at peak moments. Internal sources:
    - the project chat with the customer, the internal team chat/forum topic for the project, and Emil's direct chat with the CEO;
    - planning docs, retros, roadmaps, meeting summaries and Emil's own presentations (Birta projects, files attached in Telegram);
-   - trackers, the repo's docs (history, defect registries, coverage maps), the employer's public case and public channel.
+   - trackers, the repo's docs (history, defect registries, coverage maps), the employer's public case and public channel;
+   - for open source: the repo's docs and media, GitHub (stars, forks, contributors, merged PRs, upstream READMEs that mention Emil), the community Discord (read-only through the author's Chrome session: server search, then open the message to check its author and context);
+   - Emil's old writing: Telegraph pages have no search, but a known title can be found by trying `<Slug>-MM-DD` for every date through `api.telegra.ph/getPage`; the publish date is in the page's `article:published_time`.
 
    Also look for how the approach was chosen: chats with the people who shaped it (materials they sent, specs, alternatives discussed); a concept often has a history worth one sentence.
 
    With telegram-context, list candidate chats first and request access to all of them in one `request_access` call. Search by keywords (фриз, паритет, стенд, ветк, параллел, ревью, родмап, презентац, не успе) and read Emil's long messages in full. Public sources about the client: founder, talks, events, launches, press. Note a source for every fact, separate verified facts from assumptions, and ask the author about gaps instead of guessing.
-2. For a new case or a large rewrite, show a local preview (`python3 -m http.server`) and wait for the author's go-ahead before publishing. When the author says the round is final («фикси и сразу выкладывай»), apply the comments and publish without another preview. Give the author the link, not screenshots: screenshots are for your own checks.
+   Thin cases (one screen of sections with a sentence each) are filled case by case. Split them first: cases with a repo, docs or chats you can mine yourself, and cases that live only in the author's memory (old employers, no code). For the second kind send the author five or so concrete questions for one case at a time (why the project existed, who was on the team and what was his part, how it worked for the user, real numbers, how it ended) instead of padding the page.
+2. For a new case or a large rewrite, show a local preview (`python3 -m http.server`) and wait for the author's go-ahead before publishing. When the author says the round is final («фикси и сразу выкладывай»), apply the comments and publish without another preview. Give the author the link, not screenshots: screenshots are for your own checks. For comment rounds on pages that are already live, publish each round and give the public link: the author leaves comments on the live site («Comments on … (https://emil14.github.io/…)»).
    Before each round, reread all of the author's earlier comments, not only the latest ones, and check the page against them; a regression of an old comment costs more than a new one.
    Fix obvious quality problems (a figure too small on mobile, invisible strokes) yourself instead of asking whether to fix them.
 3. Before pushing: `python3 scripts/check_site.py`, screenshots at 390px and 1280px in both themes and both languages, no horizontal overflow.
