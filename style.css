@@ -134,10 +134,14 @@ footer a:hover { color:var(--accent); }
 .media-figure figcaption { margin-top:10px; font-size:13px; color:var(--muted); }
 .code-figure pre { margin:0; padding:22px 24px; background:var(--panel); border-radius:6px; overflow-x:auto; font:13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; tab-size:4; color:var(--text); }
 .story-block > div > p + p { margin-top:14px; }
-.bio-banner { margin:0 0 8px; }
-.photo-pair { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:-30px; }
-.photo-pair figcaption { grid-column:1/-1; margin-top:0; }
+.bio-banner { margin:0 0 32px; }
 @media(max-width:600px) { .site-nav { flex-wrap:wrap; column-gap:16px; } .nav-link { font-size:12px; padding:11px 0 13px; } }
 .home-contact { border-top:1px solid var(--line); padding:48px 0 0; }
 .home-contact h2 { font-size:clamp(30px,4vw,46px); letter-spacing:-1.5px; line-height:1.15; margin:0 0 12px; }
 .home-contact > p { font-size:17px; color:var(--muted); margin:0 0 36px; max-width:640px; }
+.channel-list { margin:0; border-top:1px solid var(--line); }
+.channel-list > div { display:grid; grid-template-columns:23% 1fr; gap:24px; padding:16px 0; border-bottom:1px solid var(--line); }
+.channel-list dt { font-size:11px; letter-spacing:1.3px; color:var(--muted); padding-top:3px; }
+.channel-list dd { margin:0; display:flex; flex-wrap:wrap; gap:8px 22px; }
+.channel-list a { color:var(--accent); font-size:15px; }
+@media(max-width:760px) { .channel-list > div { grid-template-columns:40px 1fr; gap:12px; } }
