@@ -42,6 +42,9 @@ Reference implementation: `projects/railway/index.html`. Older cases predate thi
 - Sections follow the real chronology. If a phase (product rails after the switchover) came before another event (an English launch, a pitch), it goes first on the page too, and the timeline at the end agrees with the section order.
 - Every technical decision needs its **motivation**: what the default option costs, and why we didn't pay that cost. Frame it the Occam way: the complex technology has to justify itself, not the simple one. One weak reason ("one fewer service") is not enough; give the real costs compactly (boxes or a short list).
 - Concept over implementation. Diagrams show roles of components: user → agent ← sources. No script, file, table or function names, no tool lists, no prompt internals.
+- Exception: when the author asks to show a data model or a protocol, draw it (tables with key columns and relations, the event sequence of a stream). Keep it to what explains the design.
+- Draw diagrams with the shared `.dg` classes in `style.css`: boxes on a squared panel, accent arrows, dashed zones for groups or boundaries, branches for fan-out, highlighted boxes for Emil's part. A row of dots with labels ("пайплайн из точек") reads as empty; Emil called it «ни о чём». Every box gets a one-line subtitle saying what it does.
+- An article without a single visual reads as weak. If there are no screenshots, use what the team made (a brainstorm board, a real bot message redrawn with names and task numbers hidden) or draw the architecture.
 - Write for a reader who doesn't know the system. Not "статистика как веб-сервис с тремя демонами", but "отдельный сервис влили в основной API". No vendor or tool names where the concept is enough ("неиспользуемые интеграции", not "DataDog и GrowthBook").
 - Don't present the task as our choice. If the customer asked for it (an English version, one codebase for partners), it is the task; the "simpler" table only holds alternatives we actually weighed.
 - Show what the customer really got. If the deliverable is a way of working (a harness, a process the customer continues on their own), lead with that, and show before → after as what changed for the people or agents who work in it.
@@ -67,6 +70,9 @@ Reference implementation: `projects/railway/index.html`. Older cases predate thi
 - Bottleneck tables: show that each fix created the next problem (more checks → CI queue) and how it was solved. Don't inflate: say what was built and on whose prior work.
 - No operations or bureaucracy: what was or wasn't in requirements, compliance matrices, internal approval steps.
 - Small demo details don't belong (a single feature shown in a demo). Show the system and the decisions.
+- No petty specifics that shrink the work: «в первом спринте», a sprint number, "the first week" next to a design decision.
+- Two paragraphs of process (who gave feedback, how fixes were prioritised) is too much; fold it into one short paragraph or a figure note.
+- Before linking a person's site, course or company, verify that it is theirs (author pages, the course's own credits). If unsure, link only what is certainly theirs (their public channel) and ask Emil about the rest.
 - Links to Emil's own notes or talks are welcome, labelled as his: "Что я изучал по теме: мои конспекты".
 - Company context in a lead starts with the strongest sourced fact about the company, then the familiar one: «Авито — самый посещаемый сайт объявлений в мире (Similarweb, 2021) и главный классифайд в России».
 - Open-source and personal projects: `project-years` carries the real traction (years · stars · forks · contributors · community size), checked against GitHub and the Discord invite API, not "GitHub activity".
