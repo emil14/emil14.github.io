@@ -50,6 +50,7 @@ a:hover > .row-arrow { transform:translate(2px,-2px); }
 .page-heading { padding:62px 0 48px; }
 .page-heading h1 { font-size:clamp(36px,5vw,62px); letter-spacing:-2.5px; line-height:1.15; margin:0 0 16px; }
 .page-heading p { max-width:640px; font-size:17px; color:var(--muted); margin:0; }
+.bio-copy p + p { margin-top:14px; }
 .resource-row { display:grid; grid-template-columns:23% 1fr 24px; gap:24px; border-top:1px solid var(--line); padding:27px 0; align-items:center; }
 .back-link { display:inline-block; color:var(--muted); font-size:12px; padding:32px 0 0; }
 .back-link:hover { color:var(--accent); }
@@ -221,7 +222,6 @@ footer a:hover { color:var(--accent); }
 @media(max-width:540px) { .case-facts { grid-template-columns:1fr; gap:14px; } }
 .code-figure pre { margin:0; padding:22px 24px; background:var(--panel); border-radius:6px; overflow-x:auto; font:13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; tab-size:4; color:var(--text); }
 .story-block > div > p + p { margin-top:14px; }
-.bio-banner { margin:0 0 32px; }
 @media(max-width:600px) { .site-nav { flex-wrap:wrap; column-gap:16px; } .nav-link { font-size:12px; padding:11px 0 13px; } }
 .home-contact { border-top:1px solid var(--line); padding:48px 0 0; }
 .home-contact h2 { font-size:clamp(30px,4vw,46px); letter-spacing:-1.5px; line-height:1.15; margin:0 0 12px; }
