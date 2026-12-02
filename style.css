@@ -132,6 +132,15 @@ footer a:hover { color:var(--accent); }
 .media-figure { margin:24px 0 40px; }
 .media-figure img { display:block; width:100%; height:auto; border-radius:6px; }
 .media-figure figcaption { margin-top:10px; font-size:13px; color:var(--muted); }
+.case-facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin:0; padding:18px 0 24px; border-top:1px solid var(--line); }
+.case-facts dt { color:var(--muted); font-size:11px; letter-spacing:1px; text-transform:uppercase; }
+.case-facts dd { margin:4px 0 0; font-size:14px; line-height:1.5; }
+.case-detailed > .media-figure { margin:0 0 24px; }
+.case-detailed .story-block .media-figure { margin:20px 0 0; }
+.case-flow { margin:20px 0; padding:24px; }
+.case-flow:first-child { margin-top:0; }
+.case-flow:last-child { margin-bottom:0; }
+@media(max-width:540px) { .case-facts { grid-template-columns:1fr; gap:14px; } }
 .code-figure pre { margin:0; padding:22px 24px; background:var(--panel); border-radius:6px; overflow-x:auto; font:13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; tab-size:4; color:var(--text); }
 .story-block > div > p + p { margin-top:14px; }
 .bio-banner { margin:0 0 32px; }
