@@ -234,3 +234,42 @@ footer a:hover { color:var(--accent); }
 .channel-list dd { margin:0; display:flex; flex-wrap:wrap; gap:8px 22px; }
 .channel-list a { color:var(--accent); font-size:15px; }
 @media(max-width:760px) { .channel-list > div { grid-template-columns:40px 1fr; gap:12px; } }
+
+/* Writing: filters, tags, sorting */
+.filters { display:grid; gap:12px; padding:16px; margin:0 0 8px; background:var(--panel); border:1px solid var(--line); border-radius:8px; }
+.filters[hidden] { display:none; }
+.filter-group { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.filter-label { width:78px; font-size:11px; font-weight:500; letter-spacing:1.3px; text-transform:uppercase; color:var(--muted); }
+.chip { font:inherit; font-size:13px; line-height:1.4; padding:3px 12px; border:1px solid var(--line); border-radius:999px; background:var(--bg); color:var(--text); cursor:pointer; }
+.chip small { margin-left:5px; font-size:11px; color:var(--muted); }
+.chip:hover { border-color:var(--accent); }
+.chip[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--bg); }
+.chip[aria-pressed="true"] small { color:inherit; opacity:.8; }
+.filter-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 20px; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); }
+.filter-bar label { display:flex; align-items:center; gap:8px; }
+.filter-bar select { font:inherit; font-size:13px; padding:3px 8px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--text); }
+.filter-bar input[type="checkbox"] { accent-color:var(--accent); }
+.filter-end { display:flex; align-items:center; gap:14px; }
+.link-button { padding:0; border:0; background:none; font:inherit; font-size:13px; color:var(--accent); text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+.link-button:disabled { color:var(--muted); text-decoration:none; cursor:default; }
+.work-list .list-heading { padding-top:34px; }
+.work-list .list-heading:first-child { padding-top:18px; }
+.work-list.is-grouped .row-type { display:none; }
+.work-list .empty { padding:36px 0; color:var(--muted); }
+.row-type { display:inline-block; margin-right:10px; font-size:11px; font-weight:500; letter-spacing:1.3px; text-transform:uppercase; color:var(--accent); vertical-align:middle; }
+.row-tags { position:relative; z-index:1; display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.row-tag { font:inherit; font-size:11px; padding:0 9px; border:1px solid var(--line); border-radius:999px; background:none; color:var(--muted); cursor:pointer; }
+.row-tag:hover { border-color:var(--accent); color:var(--accent); }
+@media(max-width:560px) { .filter-label { width:100%; } }
+
+/* Mirrored Telegram posts */
+.post-note { max-width:750px; margin:0 0 6px; font-size:14px; color:var(--muted); }
+.post-body { max-width:750px; padding:28px 0 12px; border-top:1px solid var(--line); }
+.post-body p,.post-body blockquote { margin:0 0 18px; font-size:16px; line-height:1.8; white-space:pre-line; }
+.post-body h2 { margin:34px 0 12px; font-size:22px; letter-spacing:-.4px; line-height:1.35; }
+.post-body blockquote { padding-left:18px; border-left:2px solid var(--accent); color:var(--muted); }
+.post-body .media-figure { margin:8px 0 28px; }
+.post-body .media-figure video { display:block; width:100%; height:auto; border-radius:6px; }
+.post-code { margin:0 0 18px; padding:16px 20px; background:var(--panel); border-radius:6px; overflow-x:auto; font:13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.post-links { max-width:750px; padding:24px 0 4px; border-top:1px solid var(--line); }
+.post-links h2 { margin:0 0 6px; font-size:14px; }
