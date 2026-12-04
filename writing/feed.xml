@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Emil Valeev: writing and video</title>
+  <subtitle>Articles, videos and Telegram posts, each with its own page.</subtitle>
+  <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/"/>
+  <link rel="self" type="application/atom+xml" href="https://emil14.github.io/writing/feed.xml"/>
+  <id>https://emil14.github.io/writing/feed.xml</id>
+  <updated>2026-12-03T00:00:00Z</updated>
+  <author><name>Emil Valeev</name><uri>https://emil14.github.io/</uri></author>
+  <entry>
+    <title>I decided to write an LLM textbook without any ML background and it turned out to be a great idea</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/llms-textbook/"/>
+    <id>https://emil14.github.io/writing/llms-textbook/</id>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>Why I wrote an LLM textbook as a newcomer, with Claude as the tutor: “LLMs for the Rest of Us”.</summary>
+    <category term="LLMs"/>
+  </entry>
+  <entry>
+    <title>How to save context in a coding agent (claude, codex etc.)</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/save-context-in-coding-agents/"/>
+    <id>https://emil14.github.io/writing/save-context-in-coding-agents/</id>
+    <updated>2026-07-30T00:00:00Z</updated>
+    <summary>Saving context during a three-month legacy rewrite: subagents, /compact, one task per chat.</summary>
+    <category term="AI coding"/>
+  </entry>
+  <entry>
+    <title>RAG over PDFs without vectors: connecting Google Drive to an LLM with Python and PostgreSQL</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/rag-over-pdf-without-vectors/"/>
+    <id>https://emil14.github.io/writing/rag-over-pdf-without-vectors/</id>
+    <updated>2026-01-30T00:00:00Z</updated>
+    <summary>RAG over PDFs without vector embeddings: Google Drive, Python and PostgreSQL.</summary>
+    <category term="LLMs"/>
+  </entry>
+  <entry>
+    <title>Using Cursor or another VS Code fork? Protect yourself</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/cursor-workspace-trust/"/>
+    <id>https://emil14.github.io/writing/cursor-workspace-trust/</id>
+    <updated>2026-01-17T00:00:00Z</updated>
+    <summary>The workspace-trust security risk in Cursor and other VS Code forks.</summary>
+    <category term="AI coding"/>
+  </entry>
+  <entry>
+    <title>PARTYstation: agents rewrote 300,000 lines in three months</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/partystation-agents-rewrote-300k-lines/"/>
+    <id>https://emil14.github.io/writing/partystation-agents-rewrote-300k-lines/</id>
+    <updated>2026-01-01T00:00:00Z</updated>
+    <summary>The Manaraga case study I wrote: the harness of tests, docs and rules that let coding agents rewrite a live party-game platform without breaking production.</summary>
+    <category term="AI coding"/>
+  </entry>
+  <entry>
+    <title>My product metrics</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/product-metrics/"/>
+    <id>https://emil14.github.io/writing/product-metrics/</id>
+    <updated>2025-09-07T00:00:00Z</updated>
+    <summary>The metrics I track for my Telegram bot: DAU, retention, user-facing errors, paywall hits and subscription purchases.</summary>
+    <category term="Startups"/>
+  </entry>
+  <entry>
+    <title>HTMX, AlpineJS, SSR v1/2/3 and SPA: easy missing guide</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/htmx-alpinejs-ssr/"/>
+    <id>https://emil14.github.io/writing/htmx-alpinejs-ssr/</id>
+    <updated>2025-08-06T00:00:00Z</updated>
+    <summary>A plain map of frontend approaches: what each one is and when to pick it.</summary>
+    <category term="Frontend"/>
+  </entry>
+  <entry>
+    <title>Measure Seven Times, Cut Once</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/measure-seven-times/"/>
+    <id>https://emil14.github.io/writing/measure-seven-times/</id>
+    <updated>2025-07-23T00:00:00Z</updated>
+    <summary>A cross-cutting production feature in Go with Claude 4 and Cursor.</summary>
+    <category term="AI coding"/>
+  </entry>
+  <entry>
+    <title>Collecting user feedback</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/collecting-user-feedback/"/>
+    <id>https://emil14.github.io/writing/collecting-user-feedback/</id>
+    <updated>2025-07-18T00:00:00Z</updated>
+    <summary>A feedback form sent to 200–300 bot users, 10 answers, and personal talks with every paying subscriber.</summary>
+    <category term="Startups"/>
+  </entry>
+  <entry>
+    <title>New (Non-Obvious) Misconceptions. Part 1</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/new-non-obvious-misconceptions/"/>
+    <id>https://emil14.github.io/writing/new-non-obvious-misconceptions/</id>
+    <updated>2025-06-26T00:00:00Z</updated>
+    <summary>Misconceptions about coding agents that experienced developers still have. Two parts.</summary>
+    <category term="AI coding"/>
+  </entry>
+  <entry>
+    <title>First sale!</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/first-sale/"/>
+    <id>https://emil14.github.io/writing/first-sale/</id>
+    <updated>2025-06-17T00:00:00Z</updated>
+    <summary>The first paid subscription to my Telegram bot.</summary>
+    <category term="Startups"/>
+  </entry>
+  <entry>
+    <title>Vibe-coding an AI bot for Telegram in 10 minutes. The rule: don’t touch the code by hand</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/vibe-coding-a-telegram-ai-bot/"/>
+    <id>https://emil14.github.io/writing/vibe-coding-a-telegram-ai-bot/</id>
+    <updated>2025-06-15T00:00:00Z</updated>
+    <summary>A Telegram bot with AI, built by an agent without touching the code by hand.</summary>
+    <category term="AI coding"/>
+  </entry>
+  <entry>
+    <title>First Launch</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/first-launch/"/>
+    <id>https://emil14.github.io/writing/first-launch/</id>
+    <updated>2025-06-14T00:00:00Z</updated>
+    <summary>Launching a GPT translator bot for Telegram, with two lessons: don’t switch ideas midway and don’t put off launching traffic.</summary>
+    <category term="Startups"/>
+  </entry>
+  <entry>
+    <title>How to do a complex refactoring with an LLM?</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/complex-refactoring-with-llm/"/>
+    <id>https://emil14.github.io/writing/complex-refactoring-with-llm/</id>
+    <updated>2025-05-27T00:00:00Z</updated>
+    <summary>A method for complex refactoring with IDE agents.</summary>
+    <category term="AI coding"/>
+  </entry>
+  <entry>
+    <title>Why JS (and TS) Is a Bad Language</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/js-is-a-bad-language/"/>
+    <id>https://emil14.github.io/writing/js-is-a-bad-language/</id>
+    <updated>2025-04-29T00:00:00Z</updated>
+    <summary>An opinion piece on JavaScript and TypeScript. 30K views, 79 comments and plenty of disagreement.</summary>
+    <category term="Frontend"/>
+  </entry>
+  <entry>
+    <title>Launching Google ads with ChatGPT</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/google-ads-with-chatgpt/"/>
+    <id>https://emil14.github.io/writing/google-ads-with-chatgpt/</id>
+    <updated>2025-04-21T00:00:00Z</updated>
+    <summary>A five-minute video on picking Google Ads keywords with ChatGPT and Keyword Planner.</summary>
+    <category term="Startups"/>
+    <category term="LLMs"/>
+  </entry>
+  <entry>
+    <title>How streaming mode can degrade generation quality</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/streaming-mode-quality/"/>
+    <id>https://emil14.github.io/writing/streaming-mode-quality/</id>
+    <updated>2025-04-17T00:00:00Z</updated>
+    <summary>How streaming mode can hurt LLM output quality.</summary>
+    <category term="LLMs"/>
+  </entry>
+  <entry>
+    <title>The Ultimate Guide to Parallel Testing in Go: -p, -parallel, and t.Parallel() Demystified</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/parallel-testing-in-go/"/>
+    <id>https://emil14.github.io/writing/parallel-testing-in-go/</id>
+    <updated>2025-02-13T00:00:00Z</updated>
+    <summary>The three parallelism settings in Go tests and how they interact.</summary>
+    <category term="Go"/>
+  </entry>
+  <entry>
+    <title>How Programming Will Look In the Future?</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/how-programming-will-look/"/>
+    <id>https://emil14.github.io/writing/how-programming-will-look/</id>
+    <updated>2025-01-21T00:00:00Z</updated>
+    <summary>Why dataflow could replace control flow, and where Neva comes from. 280+ reactions on DEV.</summary>
+    <category term="Dataflow"/>
+  </entry>
+  <entry>
+    <title>How is a programmer different from an LLM?</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/programmer-vs-llm/"/>
+    <id>https://emil14.github.io/writing/programmer-vs-llm/</id>
+    <updated>2024-12-12T00:00:00Z</updated>
+    <summary>The layers of context a developer holds and an LLM does not.</summary>
+    <category term="LLMs"/>
+    <category term="AI coding"/>
+  </entry>
+  <entry>
+    <title>Why I dropped Next and moved to PocketBase and React. Installing PocketBase</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/dropping-next-for-pocketbase-and-react/"/>
+    <id>https://emil14.github.io/writing/dropping-next-for-pocketbase-and-react/</id>
+    <updated>2024-10-20T00:00:00Z</updated>
+    <summary>Why I dropped Next.js for PocketBase and React in an indie project.</summary>
+    <category term="Frontend"/>
+    <category term="Backend"/>
+  </entry>
+  <entry>
+    <title>The OpenHands AI agent failed: a real test</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/openhands-agent-real-test/"/>
+    <id>https://emil14.github.io/writing/openhands-agent-real-test/</id>
+    <updated>2024-10-16T00:00:00Z</updated>
+    <summary>Testing the OpenHands coding agent on a real task.</summary>
+    <category term="AI coding"/>
+  </entry>
+  <entry>
+    <title>Agency: The Go Way to AI. Part 1</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/agency-go-way-to-ai/"/>
+    <id>https://emil14.github.io/writing/agency-go-way-to-ai/</id>
+    <updated>2023-11-25T00:00:00Z</updated>
+    <summary>Introducing Agency, a Go library for LLM applications.</summary>
+    <category term="Go"/>
+    <category term="LLMs"/>
+  </entry>
+  <entry>
+    <title>Tools of the trade: Software setup for computer programming</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/tools-of-the-trade/"/>
+    <id>https://emil14.github.io/writing/tools-of-the-trade/</id>
+    <updated>2019-03-21T00:00:00Z</updated>
+    <summary>A walkthrough of my development setup with Ubuntu, Git, Zsh and dotfiles.</summary>
+    <category term="Career"/>
+  </entry>
+  <entry>
+    <title>Don’t fear the Reaper: DAW first steps</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/reaper-daw-first-steps/"/>
+    <id>https://emil14.github.io/writing/reaper-daw-first-steps/</id>
+    <updated>2019-03-20T00:00:00Z</updated>
+    <summary>Why I switched to Reaper and how I set up shortcuts and actions.</summary>
+    <category term="Music"/>
+  </entry>
+  <entry>
+    <title>Letter of a Self-Taught Programmer</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/letter-of-a-self-taught-programmer/"/>
+    <id>https://emil14.github.io/writing/letter-of-a-self-taught-programmer/</id>
+    <updated>2017-08-08T00:00:00Z</updated>
+    <summary>An early essay from 2017, written while I was at Emlid: being self-taught, going deep and learning all the time. Today I find it a bit naive, and it no longer fully reflects how I see the industry. I wouldn’t write it this way now, but I keep it for history.</summary>
+    <category term="Career"/>
+  </entry>
+  <entry>
+    <title>Directus: a &quot;Headless&quot; CMS for Anything</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/directus-headless-cms/"/>
+    <id>https://emil14.github.io/writing/directus-headless-cms/</id>
+    <updated>2017-06-05T00:00:00Z</updated>
+    <summary>How I chose a headless CMS to manage content and serve it through an API for a single-page app.</summary>
+    <category term="Backend"/>
+  </entry>
+</feed>

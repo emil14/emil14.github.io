@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>Agency: The Go Way to AI. Part 1 — Emil Valeev</title><meta name="description" content="">
+<link rel="canonical" href="https://emil14.github.io/writing/agency-go-way-to-ai/"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="../../style.css"><script src="../../script.js" defer></script></head>
+<body data-title-en="Agency: The Go Way to AI. Part 1" data-title-ru="Agency: The Go Way to AI. Часть 1"><noscript><style>.controls { display:none; }</style></noscript>
+<a class="skip-link" data-en="Skip to content" data-ru="К содержимому" href="#main">Skip to content</a>
+<div class="page"><header class="site-header"><a class="wordmark" href="../../" aria-label="Emil Valeev — home">Emil Valeev</a>
+<div class="controls"><button id="language" type="button" aria-label="Switch to Russian">EN <span>/ RU</span></button><button id="theme" type="button" role="switch" aria-checked="false" aria-label="Dark theme"><span aria-hidden="true">◐</span></button></div></header>
+<nav class="site-nav" aria-label="Main navigation"><a class="nav-link" data-en="About" data-ru="Обо мне" href="../../">About</a><a class="nav-link" data-en="Projects" data-ru="Проекты" href="../../projects/">Projects</a><a class="nav-link" data-en="Open source" data-ru="Open source" href="../../open-source/">Open source</a><a class="nav-link current" aria-current="page" data-en="Writing &amp; video" data-ru="Тексты и видео" href="../../writing/">Writing &amp; video</a><a class="nav-link" data-en="Bio" data-ru="Био" href="../../bio/">Bio</a><a class="nav-link" data-en="Contact" data-ru="Контакты" href="../../contact/">Contact</a></nav>
+<main id="main"><a class="back-link" data-en="← Writing &amp; video" data-ru="← Тексты и видео" href="../">← Writing &amp; video</a><article class="case post"><div class="case-heading"><p class="eyebrow" data-en="Article · DEV / Habr" data-ru="Статья · DEV / Хабр">Article · DEV / Habr</p><h1 data-en="Agency: The Go Way to AI. Part 1" data-ru="Agency: The Go Way to AI. Часть 1">Agency: The Go Way to AI. Part 1</h1><a class="text-link lang-en" href="https://dev.to/emil_valeev/agency-the-go-way-to-ai-part-1-1lhe" target="_blank" rel="noopener">Original on DEV ↗</a><a class="text-link lang-ru" href="https://habr.com/ru/articles/776830/" target="_blank" rel="noopener">Оригинал на Хабр ↗</a><span class="project-years" data-en="25 Nov 2023" data-ru="25 ноября 2023">25 Nov 2023</span><ul class="case-tags"><li data-en="Go" data-ru="Go">Go</li><li data-en="LLMs" data-ru="LLM">LLMs</li></ul></div><div class="post-body lang-en"><figure class="media-figure"><img src="../../assets/articles/agency-go-way-to-ai-616a865e.png" alt="Agency logo: a blue gopher in a black coat" width="800" height="400" data-zoom loading="lazy"></figure><h2>Making AI Easy for Go Developers</h2><p>The growth of generative AI like the OpenAI API and local LLMs is reshaping app development. Python and JavaScript have plenty of tools for this, with LangChain being popular. However, Go developers have fewer options. LangChainGo, a Go version of LangChain, doesn't fit well with Go's style, and some also find LangChain itself to be too complex.</p><p>Recognizing the need for a Go-friendly tool that’s simple yet powerful, we developed <a href="https://github.com/neurocult/agency" target="_blank" rel="noopener">Agency</a>. This Go library, designed with a clean approach, matches Go's strengths in a static type system and high performance. It's our answer to bringing easy-to-use, efficient AI capabilities to Go developers.</p><h2>Example - Continue Text</h2><p>Let's start from the simplest possible example - chat completion. For simplicity, we'll break it down piece by piece and then combine it into a single, cohesive example.</p><p>First, we need to create <code>provider</code>:</p><pre class="post-code"><code>provider := openai.New(
+    openai.Params{Key: &quot;YOUR_OPENAI_API_KEY&quot;},
+)</code></pre><p>Provider is a <i>set of operations</i> implemented by some external service. In this case, it's OpenAI.</p><p>Note that we passed this <code>Params</code> struct. In case of local LLM (must have OpenAI-compatible API) we can pass <code>openai.Params{BaseURL: "YOUR_SERVICE_URL_HERE"}</code>.</p><p>Now that we have a provider, it's time to create an operation:</p><pre class="post-code"><code>operation := provider.
+    TextToText(openai.TextToTextParams{Model: &quot;gpt-3.5-turbo&quot;}).
+    SetPrompt(&quot;You are a helpful assistant that translates English to French&quot;)</code></pre><p>This <code>TextToText</code> method that we call is an <i>operation-builder</i> - a function that takes some params and returns an operation, a value of type <code>agency.Operation</code>.</p><p><b>Operations are basic building blocks</b>.</p><p>This one operation-builder has this signature:</p><pre class="post-code"><code>func (p Provider) TextToText(params TextToTextParams) *agency.Operation</code></pre><p>This <code>TextToTextParams</code> struct is specific to concrete provider and operation-builder. It depends on what external service provider uses and what functionality (modality) it implements. Almost any provider/builder allows to specify <code>Model</code> but we'll see differences later on.</p><p>For example, Anthropic provider could have different params than OpenAI and <code>openai.SpeechToText</code> operation-builder will also have different params because of using different models under the hood than text to text (whisper instead of GPT).</p><p>Now see this <code>SetPrompt("You are a helpful assistant that translates English to French")</code> line? This is how we <i>configure</i> operations. In this case we configure prompt that will be used.</p><p>Okay, it looks like it's time to talk about what operations really are. Let's dig into the library source code:</p><pre class="post-code"><code>// Operation is basic building block.
+type Operation struct {
+    handler OperationHandler
+    config  *OperationConfig
+}
+
+// OperationHandler is a function that implements the actual logic.
+// It could be thought of as an interface that providers must implement.
+type OperationHandler func(context.Context, Message, *OperationConfig) (Message, error)
+
+// OperationConfig represents abstract operation configuration.
+// It contains fields for all possible modalities but nothing specific to concrete model implementations.
+type OperationConfig struct {
+    Prompt   string
+    Messages []Message
+}</code></pre><p>At the time of writing, the library has version v0.1.0 and is under active development, so implementation details may change, but the main idea should remain - operation consist of <i>handler</i> and <i>config</i>.</p><p>Handler is a function implements actual logic. It's signature (just like commentary says) could be "thought of as an interface that providers must implement".</p><p>Now let's look at what this <code>SetPrompt("...")</code> method does:</p><pre class="post-code"><code>func (p *Operation) SetPrompt(prompt string, args ...any) *Operation {
+    p.config.Prompt = fmt.Sprintf(prompt, args...)
+    return p
+}</code></pre><p>That's it. It simply configures the operation and implements templating via <code>fmt.Sprintf</code>.</p><p>Are you still here with me? We're almost finished! The scariest stuff is behind.</p><p>Actually, our operation is ready to use! Now we need to use something as an input for our operation, right? Let's create a message:</p><pre class="post-code"><code>input := agency.UserMessage(&quot;I love programming.&quot;)</code></pre><p>We aren't scared of digging into the source code, are we? Here's the <code>UserMessage</code> implementation:</p><pre class="post-code"><code>func UserMessage(content string, args ...any) Message {
+    s := fmt.Sprintf(content, args...)
+    return Message{Role: UserRole, Content: []byte(s)}
+}</code></pre><p>That's right, it's just a tiny helper for <code>Message</code>. What's that? It's an abstract message that represents any possible message that operations operates on:</p><pre class="post-code"><code>type Message struct {
+    Role    Role
+    Content []byte
+}</code></pre><p>We already saw this message before, in operation's definition:</p><pre class="post-code"><code>func(context.Context, Message, *OperationConfig) (Message, error)</code></pre><p>That is - <b>operation is a function that takes message as an input and returns message as an output.</b></p><p>Finally, let's execute our operation and see what happens!</p><pre class="post-code"><code>output, err := operation.Execute(context.Background(), input)
+if err != nil {
+    panic(err)
+}</code></pre><p>Now let's put it all together!</p><pre class="post-code"><code>provider := openai.New(
+    openai.Params{Key: os.Getenv(&quot;OPENAI_API_KEY&quot;)},
+)
+
+operation := provider.
+    TextToText(openai.TextToTextParams{Model: &quot;gpt-3.5-turbo&quot;}).
+    SetPrompt(&quot;You are a helpful assistant that translates English to French&quot;)
+
+input := agency.UserMessage(&quot;I love programming.&quot;)
+output, err := operation.Execute(context.Background(), input)
+if err != nil {
+    panic(err)
+}
+
+fmt.Println(string(output.Content))</code></pre><p>Don't forget to insert your OpenAI API key. Here's my output:</p><pre class="post-code"><code>J&#x27;adore la programmation.</code></pre><p>Looks like it works! You can of course rewrite this in a tighter manner if you want.</p><pre class="post-code"><code>openai.New(openai.Params{Key: &quot;YOUR_OPENAI_API_KEY&quot;}).
+    TextToText(openai.TextToTextParams{Model: &quot;gpt-3.5-turbo&quot;}).
+    SetPrompt(&quot;You are a helpful assistant that translates English to French&quot;).
+    Execute(context.Background(), agency.UserMessage(&quot;I love programming.&quot;))</code></pre><p>That's all for now! Thank you very much for reading this. If you find any mistakes, please leave a comment. Link to this and many more working examples as well as link to the library itself gonna be below.</p><p>We want to create the best library in the field and we need help. Feature-requests, bug-reports and of course pull-requests are more than welcome. We'll try to provide feedback as soon as possible.</p><hr><p>In the next series, we will explore topics such as:</p><ul><li>How to create ChatGPT-like application in 40 lines of code</li><li>How to combine operations in chains to execute them sequentially</li><li>How to create custom operations</li><li>How to use interceptors to observe operation-chains</li><li>How to use prompt-templating</li><li>How to use different modalities (speech, images, etc)</li><li>How to implement RAG (using vector databases)</li><li>... And many more!</li></ul><hr><p>Links:</p><ul><li><a href="https://github.com/neurocult/agency" target="_blank" rel="noopener">Agency github repo</a></li><li><a href="https://github.com/neurocult/agency/blob/main/examples/translate_text/main.go" target="_blank" rel="noopener">This example</a></li><li><a href="https://github.com/neurocult/agency/tree/main/examples" target="_blank" rel="noopener">Other examples</a></li></ul></div><div class="post-body lang-ru"><p>Рост генеративного ИИ, API OpenAI и локальные LLM, влияют на то, как мы разрабатываем приложения. У разработчиков на Python и JavaScript есть много инструментов, особо популярен LangChain. Однако, у гошников вариантов меньше. LangChainGo, порт оригинального LangChain, пытается маппить питонячие концепции на го, получается не слишком идеоматично. К тому же, есть ощущение, что LangChain сам по себе переусложнен.</p><p>Из-за потребности в простом, но мощном инструменте для Go, мы разработали <a href="https://github.com/neurocult/agency" target="_blank" rel="noopener">Agency</a>. Эта простая гошная либа с маленьким ядром, которую мы постарались тщательно спроектировать.</p><h3>Пример - Продолжение текста</h3><p>Начнем с самого простого примера - продолжить текст. Для простоты мы разберем его по частям, а затем объединим в единый, целостный кусок.</p><p>Для начала создадим "провайдер":</p><pre class="post-code"><code>provider := openai.New(
+    openai.Params{Key: &quot;YOUR_OPENAI_API_KEY&quot;},
+)</code></pre><p>Провайдер представляет собой <i>набор операций</i>, реализованных каким-либо внешним сервисом. В данном случае это OpenAI.</p><p>Обратите внимание, мы передаем структуру <code>Params</code>. В случае с локальной LLM (должна иметь совместимый API с OpenAI) мы можем передать <code>openai.Params{BaseURL: "YOUR_SERVICE_URL_HERE"}</code>.</p><p>Теперь, когда у нас есть провайдер, пора создать <i>операцию</i>:</p><pre class="post-code"><code>operation := provider.
+    TextToText(openai.TextToTextParams{Model: &quot;gpt-3.5-turbo&quot;}).
+    SetPrompt(&quot;You are a helpful assistant that translates English to French&quot;)</code></pre><p>Метод <code>TextToText</code>, который мы тут вызываем, является <i>конструктором операций</i> - функцией, которая принимает некоторые параметры и возвращает операцию, значение типа <code>agency.Operation</code>.</p><p>Этот конструктор операций имеет следующую сигнатуру:</p><pre class="post-code"><code>func (p Provider) TextToText(params TextToTextParams) *agency.Operation</code></pre><p>Эта структура <code>TextToTextParams</code> специфична для каждого конкретного конструктора операций. Она зависит от того, какой внешний сервис использует провайдер и какую функциональность (модальность) он реализует. Почти любой конструктор позволяет указать <code>Model</code>, но позже мы увидим и различия.</p><p>Приведу пример: провайдер Anthropic может иметь другие параметры, нежели OpenAI, а конструктор операций <code>openai.SpeechToText</code> будет иметь параметры отличные от <code>openai.TextToText</code>(из-за использования whisper вместо GPT).</p><p>Далее, видите строку <code>SetPrompt("You are a helpful assistant that translates English to French")</code>? Так мы <i>конфигурируем</i> операции. В данном случае мы настраиваем используемый промпт.</p><p>Окей, похоже, пришло время поговорить о том, чем являются операции на самом деле. Давайте заглянем в исходный код:</p><pre class="post-code"><code>// Operation is basic building block.
+type Operation struct {
+    handler OperationHandler
+    config  *OperationConfig
+}
+
+// OperationHandler is a function that implements the actual logic.
+// It could be thought of as an interface that providers must implement.
+type OperationHandler func(context.Context, Message, *OperationConfig) (Message, error)
+
+// OperationConfig represents abstract operation configuration.
+// It contains fields for all possible modalities but nothing specific to concrete model implementations.
+type OperationConfig struct {
+    Prompt   string
+    Messages []Message
+}</code></pre><p>На момент написания статьи библиотека имеет версию v0.1.0 и находится в активной разработке, поэтому детали реализации могут измениться, но основная идея должна остаться - операция состоит из обработчика и конфига.</p><p>Теперь давайте посмотрим, что делает метод <code>SetPrompt("...")</code>:</p><pre class="post-code"><code>func (p *Operation) SetPrompt(prompt string, args ...any) *Operation {
+    p.config.Prompt = fmt.Sprintf(prompt, args...)
+    return p
+}</code></pre><p>Вот и все. Он просто сетит промпт в конфиге и реализует шаблонизацию через <code>fmt.Sprintf</code>.</p><p>Вы еще тут? Самое страшное позади!<br><br>На самом деле, наша операция готова к использованию! Но нам нужно что-то в качестве входных данных для нашей операции. Давайте-ка создадим сообщение:</p><pre class="post-code"><code>input := agency.UserMessage(&quot;I love programming.&quot;)</code></pre><p>Раз уж мы не боимся заглядывать в исходники, то вот вам реализация <code>UserMessage</code></p><pre class="post-code"><code>func UserMessage(content string, args ...any) Message {
+    s := fmt.Sprintf(content, args...)
+    return Message{Role: UserRole, Content: []byte(s)}
+}</code></pre><p>Это просто маленький хелпер для <code>Message</code>. Message это абстрактное сообщение, представляющее <i>любое возможное сообщение</i>, с которым работают операции:</p><pre class="post-code"><code>type Message struct {
+    Role    Role
+    Content []byte
+}</code></pre><p>Мы уже видели это сообщение ранее, в определении операции:</p><pre class="post-code"><code>func(context.Context, Message, *OperationConfig) (Message, error)</code></pre><p>То есть <b>операция - это функция, которая принимает сообщение в качестве входных данных и возвращает сообщение в качестве выходных данных</b>.</p><p>Наконец, осталось <i>выполнить</i> нашу операцию.</p><pre class="post-code"><code>output, err := operation.Execute(context.Background(), input)
+if err != nil {
+    panic(err)
+}</code></pre><p>Соберем все вместе и получим вот такой код:</p><pre class="post-code"><code>provider := openai.New(
+    openai.Params{Key: os.Getenv(&quot;OPENAI_API_KEY&quot;)},
+)
+
+operation := provider.
+    TextToText(openai.TextToTextParams{Model: &quot;gpt-3.5-turbo&quot;}).
+    SetPrompt(&quot;You are a helpful assistant that translates English to French&quot;)
+
+input := agency.UserMessage(&quot;I love programming.&quot;)
+output, err := operation.Execute(context.Background(), input)
+if err != nil {
+    panic(err)
+}
+
+fmt.Println(string(output.Content))</code></pre><p>Не забудьте вставить свой ключ API OpenAI. Вот мой результат:</p><pre class="post-code"><code>J&#x27;adore la programmation.</code></pre><p>Похоже, что это работает! Вы, конечно, можете переписать это более компактно, если хотите:</p><pre class="post-code"><code>openai.New(openai.Params{Key: &quot;YOUR_OPENAI_API_KEY&quot;}).
+    TextToText(openai.TextToTextParams{Model: &quot;gpt-3.5-turbo&quot;}).
+    SetPrompt(&quot;You are a helpful assistant that translates English to French&quot;).
+    Execute(context.Background(), agency.UserMessage(&quot;I love programming.&quot;))</code></pre><p>Вот и все! Большое спасибо за чтение. Если найдете какие-то ошибки, пожалуйста, оставьте комментарий. Ссылка на этот и многие другие рабочие примеры, а также ссылка на саму библиотеку будут ниже.</p><hr><p>Мы хотим создать лучшую библиотеку в этой области области и нам нужна помощь. Фича-реквесты, баг-репорты и, конечно же, пул-реквесты приветствуются. Мы постараемся предоставить обратную связь как можно скорее.</p><p>В следующей серии мы рассмотрим такие темы, как:</p><ul><li>Как создать чат в 40 строк кода</li><li>Как комбинировать операции в цепочки для последовательного выполнения</li><li>Как создавать свои операции</li><li>Как использовать интерсепторы для наблюдения за выполнением операций</li><li>Как использовать шаблонизацию запросов</li><li>Как использовать различные модальности (речь, изображения и т.д.)</li><li>Как реализовать RAG (используя векторные базы данных)</li><li>И многое, многое другое!</li></ul><hr><p>Ссылки:</p><ul><li><a href="https://github.com/neurocult/agency" target="_blank" rel="noopener">Agency github репозиторий</a></li><li><a href="https://github.com/neurocult/agency/blob/main/examples/translate_text/main.go" target="_blank" rel="noopener">Данный пример</a></li><li><a href="https://github.com/neurocult/agency/blob/main/examples" target="_blank" rel="noopener">Остальные примеры</a></li></ul></div></article><div class="case-bottom"><a class="back-link" data-en="← Writing &amp; video" data-ru="← Тексты и видео" href="../">← Writing &amp; video</a><a class="text-link lang-en" href="https://dev.to/emil_valeev/agency-the-go-way-to-ai-part-1-1lhe" target="_blank" rel="noopener">Original on DEV ↗</a><a class="text-link lang-ru" href="https://habr.com/ru/articles/776830/" target="_blank" rel="noopener">Оригинал на Хабр ↗</a></div></main>
+<footer><span>© <span id="year">2026</span> Emil Valeev</span><span data-en="A few things I’ve built." data-ru="Немного о том, что я делаю." >A few things I’ve built.</span><a href="../../contact/"><span data-en="Let’s talk ↗" data-ru="Давайте пообщаемся ↗" >Let’s talk ↗</span></a></footer></div></body></html>

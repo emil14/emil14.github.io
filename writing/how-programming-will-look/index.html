@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>How Programming Will Look In the Future? — Emil Valeev</title><meta name="description" content="Programming hasn&#x27;t fundamentally changed since the 1940s. Most languages still follow the von Neumann paradigm: write sequential instructions and modify data in">
+<link rel="canonical" href="https://emil14.github.io/writing/how-programming-will-look/"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="../../style.css"><script src="../../script.js" defer></script></head>
+<body data-title-en="How Programming Will Look In the Future?" data-title-ru="Как будет выглядеть программирование в будущем?"><noscript><style>.controls { display:none; }</style></noscript>
+<a class="skip-link" data-en="Skip to content" data-ru="К содержимому" href="#main">Skip to content</a>
+<div class="page"><header class="site-header"><a class="wordmark" href="../../" aria-label="Emil Valeev — home">Emil Valeev</a>
+<div class="controls"><button id="language" type="button" aria-label="Switch to Russian">EN <span>/ RU</span></button><button id="theme" type="button" role="switch" aria-checked="false" aria-label="Dark theme"><span aria-hidden="true">◐</span></button></div></header>
+<nav class="site-nav" aria-label="Main navigation"><a class="nav-link" data-en="About" data-ru="Обо мне" href="../../">About</a><a class="nav-link" data-en="Projects" data-ru="Проекты" href="../../projects/">Projects</a><a class="nav-link" data-en="Open source" data-ru="Open source" href="../../open-source/">Open source</a><a class="nav-link current" aria-current="page" data-en="Writing &amp; video" data-ru="Тексты и видео" href="../../writing/">Writing &amp; video</a><a class="nav-link" data-en="Bio" data-ru="Био" href="../../bio/">Bio</a><a class="nav-link" data-en="Contact" data-ru="Контакты" href="../../contact/">Contact</a></nav>
+<main id="main"><a class="back-link" data-en="← Writing &amp; video" data-ru="← Тексты и видео" href="../">← Writing &amp; video</a><article class="case post"><div class="case-heading"><p class="eyebrow" data-en="Article · DEV" data-ru="Статья · DEV">Article · DEV</p><h1 data-en="How Programming Will Look In the Future?" data-ru="Как будет выглядеть программирование в будущем?">How Programming Will Look In the Future?</h1><p class="post-note lang-ru">Перевод с английского.</p><a class="text-link lang-en" href="https://dev.to/emil_valeev/how-programming-will-look-in-the-future-5bj4" target="_blank" rel="noopener">Original on DEV ↗</a><a class="text-link lang-ru" href="https://dev.to/emil_valeev/how-programming-will-look-in-the-future-5bj4" target="_blank" rel="noopener">Оригинал на DEV ↗</a><span class="project-years" data-en="21 Jan 2025" data-ru="21 января 2025">21 Jan 2025</span><ul class="case-tags"><li data-en="Dataflow" data-ru="Dataflow">Dataflow</li></ul></div><div class="post-body lang-en"><p>Programming hasn't fundamentally changed since the 1940s. Most languages still follow the von Neumann paradigm: write sequential instructions and modify data in memory. Let's look at a simple example:</p><pre class="post-code"><code>total = 0
+for number in range(1, 6):
+    total += number
+print(total)  # Outputs: 15</code></pre><p>Simple and familiar, right? But there's a problem. Modern computers aren't getting faster like they used to. Instead, they're getting more cores, and our traditional programming model isn't great at handling multiple cores efficiently.</p><h2>The Multi-Core Challenge</h2><p>We've tried to adapt with tools for concurrent programming. Take Go's goroutines:</p><pre class="post-code"><code>package main
+
+import (
+    &quot;fmt&quot;
+    &quot;sync&quot;
+)
+
+func main() {
+    var wg sync.WaitGroup
+    numbers := []int{1, 2, 3, 4, 5}
+
+    for _, n := range numbers {
+        wg.Add(1)
+        go func(x int) {
+            defer wg.Done()
+            fmt.Printf(&quot;Processing %d\n&quot;, x)
+        }(n)
+    }
+
+    wg.Wait()
+    fmt.Println(&quot;All done!&quot;)
+}</code></pre><p>These solutions help, but they introduce problems like race conditions, deadlocks, and complex state management. We're building on top of a paradigm that wasn't designed for parallel execution, and control-flow languages are inherently hard to visualize.</p><h2>A Different Approach: Data Flow Programming</h2><p>What if we could write programs differently? Imagine describing your program as a network of independent nodes that pass data to each other - no shared state, just data flowing through a system:</p><ul><li>Everything runs in parallel by default</li><li>Data is immutable, preventing race conditions</li><li>Program structure mirrors data flow</li><li>Natural scaling across multiple cores</li></ul><h2>Enter Nevalang</h2><p><a href="https://github.com/nevalang/neva" target="_blank" rel="noopener">Nevalang</a> does exactly that. It's a modern language built around dataflow that treats programs as message-passing graphs rather than sequences of instructions:</p><pre class="post-code"><code>import { fmt }
+
+def Main(start any) (stop any) {
+    for_print For{Print}
+    wait Wait
+    ---
+    :start -&gt; 1..5 -&gt; for_print -&gt; wait -&gt; :stop
+}</code></pre><p>Here we define a component <code>Main</code> that receives a <code>start</code> signal and sends a <code>stop</code> signal. It has two nodes: <code>for_print</code> (a <code>For</code> with <code>Print</code> inside) and <code>wait</code>. When started, it creates a stream of numbers 1-5, prints each through <code>for_print</code>, waits for completion, and sends the <code>stop</code> signal.</p><p>Visualized:</p><figure class="media-figure"><img src="../../assets/articles/how-programming-will-look-8a92b65a.png" alt="Dataflow diagram: start, 1..5, For Print, Wait, stop" width="1880" height="198" data-zoom loading="lazy"></figure><p>Nevalang represents a fundamental shift in programming, embracing a paradigm naturally suited for parallelism and visualization rather than fighting traditional programming limitations.</p><p><b><a href="https://github.com/nevalang/neva" target="_blank" rel="noopener">Try Nevalang on GitHub</a></b></p><p>The future of programming might not look like the past. As our hardware continues to evolve, our programming models need to evolve too. Nevalang shows us one exciting possibility for that future.</p><blockquote>WARNING: Nevalang is currently in development and not yet production-ready. We're looking for contributors and early-adopters. Join!</blockquote><hr><p>This is an ambitious project maintained by a small group of enthusiasts. <b>Your support by joining us will show interest and motivate us to continue.</b></p><ul><li><a href="https://discord.gg/dmXbC79UuH" target="_blank" rel="noopener"><b>Discord</b></a></li><li><a href="https://www.reddit.com/r/nevalang/" target="_blank" rel="noopener"><b>Reddit</b></a></li><li><a href="https://t.me/+H1kRClL8ppI1MWJi" target="_blank" rel="noopener"><b>Telegram</b></a></li><li><a href="https://x.com/neva_language" target="_blank" rel="noopener"><b>Twitter</b></a></li></ul><hr><p>Please <b>give us a star ⭐️</b> to increase our chances of getting into GitHub trends - the more attention Nevalang gets, the higher our chances of actually making a difference.</p></div><div class="post-body lang-ru"><p>Программирование принципиально не менялось с 1940-х. Большинство языков до сих пор следуют парадигме фон Неймана: пишешь последовательные инструкции и меняешь данные в памяти. Посмотрим на простой пример:</p><pre class="post-code"><code>total = 0
+for number in range(1, 6):
+    total += number
+print(total)  # Outputs: 15</code></pre><p>Просто и знакомо, да? Но есть проблема. Современные компьютеры больше не становятся быстрее, как раньше. Вместо этого у них становится больше ядер, а наша привычная модель программирования плохо умеет с ними работать.</p><h2>Многоядерная проблема</h2><p>Мы пытались подстроиться и придумали инструменты для конкурентного программирования. Возьмём горутины в Go:</p><pre class="post-code"><code>package main
+
+import (
+    &quot;fmt&quot;
+    &quot;sync&quot;
+)
+
+func main() {
+    var wg sync.WaitGroup
+    numbers := []int{1, 2, 3, 4, 5}
+
+    for _, n := range numbers {
+        wg.Add(1)
+        go func(x int) {
+            defer wg.Done()
+            fmt.Printf(&quot;Processing %d\n&quot;, x)
+        }(n)
+    }
+
+    wg.Wait()
+    fmt.Println(&quot;All done!&quot;)
+}</code></pre><p>Эти решения помогают, но приносят свои проблемы: race condition, дедлоки и сложное управление состоянием. Мы строим всё это поверх парадигмы, которая не была рассчитана на параллельное выполнение, а языки с control flow по своей природе плохо поддаются визуализации.</p><h2>Другой подход: Data Flow Programming</h2><p>А что, если писать программы иначе? Представьте, что программа — это сеть независимых узлов, которые передают данные друг другу: никакого общего состояния, только данные, текущие через систему:</p><ul><li>Всё выполняется параллельно по умолчанию</li><li>Данные неизменяемы, поэтому race condition невозможны</li><li>Структура программы повторяет поток данных</li><li>Естественное масштабирование на несколько ядер</li></ul><h2>Встречайте, Nevalang</h2><p><a href="https://github.com/nevalang/neva" target="_blank" rel="noopener">Nevalang</a> делает ровно это. Это современный язык, построенный вокруг dataflow: программа в нём — граф, по которому передаются сообщения, а не последовательность инструкций:</p><pre class="post-code"><code>import { fmt }
+
+def Main(start any) (stop any) {
+    for_print For{Print}
+    wait Wait
+    ---
+    :start -&gt; 1..5 -&gt; for_print -&gt; wait -&gt; :stop
+}</code></pre><p>Здесь мы определяем компонент <code>Main</code>, который получает сигнал <code>start</code> и отправляет сигнал <code>stop</code>. В нём два узла: <code>for_print</code> (<code>For</code> с <code>Print</code> внутри) и <code>wait</code>. После старта он создаёт поток чисел от 1 до 5, печатает каждое через <code>for_print</code>, ждёт завершения и отправляет сигнал <code>stop</code>.</p><p>Визуализация:</p><figure class="media-figure"><img src="../../assets/articles/how-programming-will-look-8a92b65a.png" alt="Схема dataflow: start, 1..5, For Print, Wait, stop" width="1880" height="198" data-zoom loading="lazy"></figure><p>Nevalang — это фундаментальный сдвиг в программировании: он принимает парадигму, которая естественно подходит для параллелизма и визуализации, вместо того чтобы бороться с ограничениями традиционного программирования.</p><p><b><a href="https://github.com/nevalang/neva" target="_blank" rel="noopener">Попробуйте Nevalang на GitHub</a></b></p><p>Будущее программирования может не быть похоже на прошлое. Железо продолжает развиваться, и наши модели программирования тоже должны развиваться. Nevalang показывает одну из интересных возможностей такого будущего.</p><blockquote>ВНИМАНИЕ: Nevalang пока в разработке и ещё не готов к продакшену. Мы ищем контрибьюторов и early adopters. Присоединяйтесь!</blockquote><hr><p>Это амбициозный проект, который поддерживает небольшая группа энтузиастов. <b>Ваша поддержка и участие покажут, что это интересно, и мотивируют нас продолжать.</b></p><ul><li><a href="https://discord.gg/dmXbC79UuH" target="_blank" rel="noopener"><b>Discord</b></a></li><li><a href="https://www.reddit.com/r/nevalang/" target="_blank" rel="noopener"><b>Reddit</b></a></li><li><a href="https://t.me/+H1kRClL8ppI1MWJi" target="_blank" rel="noopener"><b>Telegram</b></a></li><li><a href="https://x.com/neva_language" target="_blank" rel="noopener"><b>Twitter</b></a></li></ul><hr><p>Пожалуйста, <b>поставьте нам звезду ⭐️</b>, чтобы у нас было больше шансов попасть в GitHub trends: чем больше внимания получает Nevalang, тем выше шанс, что мы действительно что-то изменим.</p></div></article><div class="case-bottom"><a class="back-link" data-en="← Writing &amp; video" data-ru="← Тексты и видео" href="../">← Writing &amp; video</a><a class="text-link lang-en" href="https://dev.to/emil_valeev/how-programming-will-look-in-the-future-5bj4" target="_blank" rel="noopener">Original on DEV ↗</a><a class="text-link lang-ru" href="https://dev.to/emil_valeev/how-programming-will-look-in-the-future-5bj4" target="_blank" rel="noopener">Оригинал на DEV ↗</a></div></main>
+<footer><span>© <span id="year">2026</span> Emil Valeev</span><span data-en="A few things I’ve built." data-ru="Немного о том, что я делаю." >A few things I’ve built.</span><a href="../../contact/"><span data-en="Let’s talk ↗" data-ru="Давайте пообщаемся ↗" >Let’s talk ↗</span></a></footer></div></body></html>

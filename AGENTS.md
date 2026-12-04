@@ -14,3 +14,4 @@
 - Follow `.impeccable.md` for design context. Write and edit project case studies by `.claude/skills/case-study/SKILL.md`. Do not invent biographical details or project results.
 
 - Link only to repositories verified as publicly accessible without authentication. Do not link private repositories, even when available to the author.
+- Every item on the Writing list has its own static page under `writing/<slug>/`, in English and Russian, with a link to the original. After changing the list, run `python3 scripts/build_feed.py` to rebuild the Atom feeds; `scripts/check_site.py` fails when they are stale.

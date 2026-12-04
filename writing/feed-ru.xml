@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ru">
+  <title>Эмиль Валеев: тексты и видео</title>
+  <subtitle>Статьи, видео и посты в Telegram, у каждого своя страница.</subtitle>
+  <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/?lang=ru"/>
+  <link rel="self" type="application/atom+xml" href="https://emil14.github.io/writing/feed-ru.xml"/>
+  <id>https://emil14.github.io/writing/feed-ru.xml</id>
+  <updated>2026-12-03T00:00:00Z</updated>
+  <author><name>Эмиль Валеев</name><uri>https://emil14.github.io/</uri></author>
+  <entry>
+    <title>Я решил написать учебник по LLM без бэкграунда в ML и это оказалось отличной идеей.</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/llms-textbook/?lang=ru"/>
+    <id>https://emil14.github.io/writing/llms-textbook/</id>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>Почему я написал учебник по LLM как новичок, а репетитором взял Claude: «LLMs for the Rest of Us».</summary>
+    <category term="LLM"/>
+  </entry>
+  <entry>
+    <title>Как экономить контекст в coding agent (claude, codex etc.)</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/save-context-in-coding-agents/?lang=ru"/>
+    <id>https://emil14.github.io/writing/save-context-in-coding-agents/</id>
+    <updated>2026-07-30T00:00:00Z</updated>
+    <summary>Как не терять контекст на переписывании легаси за три месяца: субагенты, /compact, одна задача на чат.</summary>
+    <category term="ИИ-кодинг"/>
+  </entry>
+  <entry>
+    <title>RAG по PDF без векторов. Подключаем Google Drive к LLM с помощью Python и PostgreSQL</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/rag-over-pdf-without-vectors/?lang=ru"/>
+    <id>https://emil14.github.io/writing/rag-over-pdf-without-vectors/</id>
+    <updated>2026-01-30T00:00:00Z</updated>
+    <summary>RAG по PDF без векторных эмбеддингов: Google Drive, Python и PostgreSQL.</summary>
+    <category term="LLM"/>
+  </entry>
+  <entry>
+    <title>Используете Cursor или другой VSCode fork? Защитите себя</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/cursor-workspace-trust/?lang=ru"/>
+    <id>https://emil14.github.io/writing/cursor-workspace-trust/</id>
+    <updated>2026-01-17T00:00:00Z</updated>
+    <summary>Риск с workspace trust в Cursor и других форках VS Code.</summary>
+    <category term="ИИ-кодинг"/>
+  </entry>
+  <entry>
+    <title>PARTYstation: агенты переписали 300 000 строк за три месяца</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/partystation-agents-rewrote-300k-lines/?lang=ru"/>
+    <id>https://emil14.github.io/writing/partystation-agents-rewrote-300k-lines/</id>
+    <updated>2026-01-01T00:00:00Z</updated>
+    <summary>Кейс Манараги, который я написал: харнес из тестов, документации и правил, с которым coding-агенты переписали живую платформу игр для вечеринок, ничего не сломав в проде.</summary>
+    <category term="ИИ-кодинг"/>
+  </entry>
+  <entry>
+    <title>Мои продуктовые метрики</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/product-metrics/?lang=ru"/>
+    <id>https://emil14.github.io/writing/product-metrics/</id>
+    <updated>2025-09-07T00:00:00Z</updated>
+    <summary>Какие метрики я смотрю в своём Telegram-боте: DAU, retention, ошибки у юзеров, доходы до пейвола и покупки подписок.</summary>
+    <category term="Стартапы"/>
+  </entry>
+  <entry>
+    <title>HTMX, AlpineJS, SSR v1/2/3 и SPA. Что к чему</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/htmx-alpinejs-ssr/?lang=ru"/>
+    <id>https://emil14.github.io/writing/htmx-alpinejs-ssr/</id>
+    <updated>2025-08-06T00:00:00Z</updated>
+    <summary>Простая карта фронтенд-подходов: что есть что и когда что брать.</summary>
+    <category term="Фронтенд"/>
+  </entry>
+  <entry>
+    <title>7 раз Отмерь, 1 раз Отрежь</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/measure-seven-times/?lang=ru"/>
+    <id>https://emil14.github.io/writing/measure-seven-times/</id>
+    <updated>2025-07-23T00:00:00Z</updated>
+    <summary>Сквозная фича в проде на Go с Claude 4 и Cursor.</summary>
+    <category term="ИИ-кодинг"/>
+  </entry>
+  <entry>
+    <title>Сбор фидбека с юзеров</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/collecting-user-feedback/?lang=ru"/>
+    <id>https://emil14.github.io/writing/collecting-user-feedback/</id>
+    <updated>2025-07-18T00:00:00Z</updated>
+    <summary>Гуглоформа для 200–300 юзеров бота, 10 ответов и личные разговоры со всеми платными подписчиками.</summary>
+    <category term="Стартапы"/>
+  </entry>
+  <entry>
+    <title>Новые (неочевидные) Заблуждения. Часть 1</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/new-non-obvious-misconceptions/?lang=ru"/>
+    <id>https://emil14.github.io/writing/new-non-obvious-misconceptions/</id>
+    <updated>2025-06-26T00:00:00Z</updated>
+    <summary>Заблуждения про coding agents, которые остаются даже у опытных разработчиков. Две части.</summary>
+    <category term="ИИ-кодинг"/>
+  </entry>
+  <entry>
+    <title>Первая продажа!!!</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/first-sale/?lang=ru"/>
+    <id>https://emil14.github.io/writing/first-sale/</id>
+    <updated>2025-06-17T00:00:00Z</updated>
+    <summary>Первая оплаченная подписка в моём Telegram-боте.</summary>
+    <category term="Стартапы"/>
+  </entry>
+  <entry>
+    <title>Вайбкодим AI-бота в Telegram за 10 минут. Условие: не трогать код руками</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/vibe-coding-a-telegram-ai-bot/?lang=ru"/>
+    <id>https://emil14.github.io/writing/vibe-coding-a-telegram-ai-bot/</id>
+    <updated>2025-06-15T00:00:00Z</updated>
+    <summary>Telegram-бот с AI, собранный агентом. Код руками не трогаю.</summary>
+    <category term="ИИ-кодинг"/>
+  </entry>
+  <entry>
+    <title>Первый Запуск</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/first-launch/?lang=ru"/>
+    <id>https://emil14.github.io/writing/first-launch/</id>
+    <updated>2025-06-14T00:00:00Z</updated>
+    <summary>Запустил Telegram-бота-переводчика на GPT. Два вывода: не менять идею на ходу и не откладывать запуск трафика.</summary>
+    <category term="Стартапы"/>
+  </entry>
+  <entry>
+    <title>Как сделать сложный рефакторинг с LLM?</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/complex-refactoring-with-llm/?lang=ru"/>
+    <id>https://emil14.github.io/writing/complex-refactoring-with-llm/</id>
+    <updated>2025-05-27T00:00:00Z</updated>
+    <summary>Метод сложного рефакторинга с агентами в IDE.</summary>
+    <category term="ИИ-кодинг"/>
+  </entry>
+  <entry>
+    <title>Почему JS (и TS) это плохой язык</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/js-is-a-bad-language/?lang=ru"/>
+    <id>https://emil14.github.io/writing/js-is-a-bad-language/</id>
+    <updated>2025-04-29T00:00:00Z</updated>
+    <summary>Мнение про JavaScript и TypeScript. 30K просмотров, 79 комментариев и много несогласных.</summary>
+    <category term="Фронтенд"/>
+  </entry>
+  <entry>
+    <title>Запускаем рекламу в Гугле с помощью ChatGPT</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/google-ads-with-chatgpt/?lang=ru"/>
+    <id>https://emil14.github.io/writing/google-ads-with-chatgpt/</id>
+    <updated>2025-04-21T00:00:00Z</updated>
+    <summary>Пятиминутное видео: подбираем ключевые слова для рекламы в Google с ChatGPT и Keyword Planner.</summary>
+    <category term="Стартапы"/>
+    <category term="LLM"/>
+  </entry>
+  <entry>
+    <title>Как streaming mode может ухудшить качество генераций</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/streaming-mode-quality/?lang=ru"/>
+    <id>https://emil14.github.io/writing/streaming-mode-quality/</id>
+    <updated>2025-04-17T00:00:00Z</updated>
+    <summary>Как streaming mode может портить качество ответов LLM.</summary>
+    <category term="LLM"/>
+  </entry>
+  <entry>
+    <title>Параллелизм в Go тестах: все, что нужно знать о -p, -parallel и t.Parallel()</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/parallel-testing-in-go/?lang=ru"/>
+    <id>https://emil14.github.io/writing/parallel-testing-in-go/</id>
+    <updated>2025-02-13T00:00:00Z</updated>
+    <summary>Три настройки параллелизма в тестах Go и как они взаимодействуют.</summary>
+    <category term="Go"/>
+  </entry>
+  <entry>
+    <title>Как будет выглядеть программирование в будущем?</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/how-programming-will-look/?lang=ru"/>
+    <id>https://emil14.github.io/writing/how-programming-will-look/</id>
+    <updated>2025-01-21T00:00:00Z</updated>
+    <summary>Почему dataflow может заменить control flow и откуда взялась Neva. 280+ реакций на DEV.</summary>
+    <category term="Dataflow"/>
+  </entry>
+  <entry>
+    <title>Чем программист отличается от LLM?</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/programmer-vs-llm/?lang=ru"/>
+    <id>https://emil14.github.io/writing/programmer-vs-llm/</id>
+    <updated>2024-12-12T00:00:00Z</updated>
+    <summary>Слои контекста, которые держит в голове разработчик и которых нет у LLM.</summary>
+    <category term="LLM"/>
+    <category term="ИИ-кодинг"/>
+  </entry>
+  <entry>
+    <title>Зачем я отказался от Next и перешёл на PocketBase и React? Установка PocketBase</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/dropping-next-for-pocketbase-and-react/?lang=ru"/>
+    <id>https://emil14.github.io/writing/dropping-next-for-pocketbase-and-react/</id>
+    <updated>2024-10-20T00:00:00Z</updated>
+    <summary>Почему в инди-проекте ушёл с Next.js на PocketBase и React.</summary>
+    <category term="Фронтенд"/>
+    <category term="Бэкенд"/>
+  </entry>
+  <entry>
+    <title>AI-агент OpenHands не справился: реальный тест</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/openhands-agent-real-test/?lang=ru"/>
+    <id>https://emil14.github.io/writing/openhands-agent-real-test/</id>
+    <updated>2024-10-16T00:00:00Z</updated>
+    <summary>Проверяю coding agent OpenHands на реальной задаче.</summary>
+    <category term="ИИ-кодинг"/>
+  </entry>
+  <entry>
+    <title>Agency: The Go Way to AI. Часть 1</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/agency-go-way-to-ai/?lang=ru"/>
+    <id>https://emil14.github.io/writing/agency-go-way-to-ai/</id>
+    <updated>2023-11-25T00:00:00Z</updated>
+    <summary>Знакомство с Agency, библиотекой на Go для LLM-приложений.</summary>
+    <category term="Go"/>
+    <category term="LLM"/>
+  </entry>
+  <entry>
+    <title>Tools of the trade: софт для программирования</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/tools-of-the-trade/?lang=ru"/>
+    <id>https://emil14.github.io/writing/tools-of-the-trade/</id>
+    <updated>2019-03-21T00:00:00Z</updated>
+    <summary>Как я настраивал рабочее окружение с Ubuntu, Git, Zsh и dotfiles.</summary>
+    <category term="Карьера"/>
+  </entry>
+  <entry>
+    <title>Не бойся Reaper: первые шаги в DAW</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/reaper-daw-first-steps/?lang=ru"/>
+    <id>https://emil14.github.io/writing/reaper-daw-first-steps/</id>
+    <updated>2019-03-20T00:00:00Z</updated>
+    <summary>Почему я перешёл на Reaper и как настроил горячие клавиши и действия.</summary>
+    <category term="Музыка"/>
+  </entry>
+  <entry>
+    <title>Письмо программиста-самоучки</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/letter-of-a-self-taught-programmer/?lang=ru"/>
+    <id>https://emil14.github.io/writing/letter-of-a-self-taught-programmer/</id>
+    <updated>2017-08-08T00:00:00Z</updated>
+    <summary>Ранний текст 2017 года, времён Emlid: про путь самоучки, глубину и вечную учёбу. Сейчас он кажется мне наивным и уже не полностью отражает мои взгляды на индустрию. Так бы я уже не написал, но для истории пусть будет.</summary>
+    <category term="Карьера"/>
+  </entry>
+  <entry>
+    <title>Directus: «Безголовая» CMS для чего угодно</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/directus-headless-cms/?lang=ru"/>
+    <id>https://emil14.github.io/writing/directus-headless-cms/</id>
+    <updated>2017-06-05T00:00:00Z</updated>
+    <summary>Как я выбирал headless CMS, чтобы управлять контентом и отдавать его через API для SPA.</summary>
+    <category term="Бэкенд"/>
+  </entry>
+</feed>

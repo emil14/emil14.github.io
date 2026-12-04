@@ -52,6 +52,12 @@ for path in pages:
             errors.append(f"{path}: unknown #{fragment}")
 
 import re
+import subprocess
+import sys
+
+feeds = subprocess.run([sys.executable, "-I", str(ROOT / "scripts/build_feed.py"), "--check"], capture_output=True, text=True)
+if feeds.returncode:
+    errors.append(feeds.stderr.strip() or "feeds are stale")
 for page, prefix in (("projects/index.html", ""), ("open-source/index.html", "../projects/")):
   home = (ROOT / page).read_text()
   for slug, row in re.findall(r'<a class="project-row" href="' + prefix + r'([^/]+)/">(.*?)</a>', home, re.S):
