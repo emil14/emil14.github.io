@@ -16,6 +16,14 @@
     <category term="LLM"/>
   </entry>
   <entry>
+    <title>PARTYstation: агенты переписали 300 000 строк за три месяца</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/partystation-agents-rewrote-300k-lines/?lang=ru"/>
+    <id>https://emil14.github.io/writing/partystation-agents-rewrote-300k-lines/</id>
+    <updated>2026-08-31T00:00:00Z</updated>
+    <summary>Кейс Манараги, который я написал: харнес из тестов, документации и правил, с которым coding-агенты переписали живую платформу игр для вечеринок, ничего не сломав в проде.</summary>
+    <category term="ИИ-кодинг"/>
+  </entry>
+  <entry>
     <title>Как экономить контекст в coding agent (claude, codex etc.)</title>
     <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/save-context-in-coding-agents/?lang=ru"/>
     <id>https://emil14.github.io/writing/save-context-in-coding-agents/</id>
@@ -37,14 +45,6 @@
     <id>https://emil14.github.io/writing/cursor-workspace-trust/</id>
     <updated>2026-01-17T00:00:00Z</updated>
     <summary>Риск с workspace trust в Cursor и других форках VS Code.</summary>
-    <category term="ИИ-кодинг"/>
-  </entry>
-  <entry>
-    <title>PARTYstation: агенты переписали 300 000 строк за три месяца</title>
-    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/partystation-agents-rewrote-300k-lines/?lang=ru"/>
-    <id>https://emil14.github.io/writing/partystation-agents-rewrote-300k-lines/</id>
-    <updated>2026-01-01T00:00:00Z</updated>
-    <summary>Кейс Манараги, который я написал: харнес из тестов, документации и правил, с которым coding-агенты переписали живую платформу игр для вечеринок, ничего не сломав в проде.</summary>
     <category term="ИИ-кодинг"/>
   </entry>
   <entry>

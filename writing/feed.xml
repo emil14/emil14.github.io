@@ -16,6 +16,14 @@
     <category term="LLMs"/>
   </entry>
   <entry>
+    <title>PARTYstation: agents rewrote 300,000 lines in three months</title>
+    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/partystation-agents-rewrote-300k-lines/"/>
+    <id>https://emil14.github.io/writing/partystation-agents-rewrote-300k-lines/</id>
+    <updated>2026-08-31T00:00:00Z</updated>
+    <summary>The Manaraga case study I wrote: the harness of tests, docs and rules that let coding agents rewrite a live party-game platform without breaking production.</summary>
+    <category term="AI coding"/>
+  </entry>
+  <entry>
     <title>How to save context in a coding agent (claude, codex etc.)</title>
     <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/save-context-in-coding-agents/"/>
     <id>https://emil14.github.io/writing/save-context-in-coding-agents/</id>
@@ -37,14 +45,6 @@
     <id>https://emil14.github.io/writing/cursor-workspace-trust/</id>
     <updated>2026-01-17T00:00:00Z</updated>
     <summary>The workspace-trust security risk in Cursor and other VS Code forks.</summary>
-    <category term="AI coding"/>
-  </entry>
-  <entry>
-    <title>PARTYstation: agents rewrote 300,000 lines in three months</title>
-    <link rel="alternate" type="text/html" href="https://emil14.github.io/writing/partystation-agents-rewrote-300k-lines/"/>
-    <id>https://emil14.github.io/writing/partystation-agents-rewrote-300k-lines/</id>
-    <updated>2026-01-01T00:00:00Z</updated>
-    <summary>The Manaraga case study I wrote: the harness of tests, docs and rules that let coding agents rewrite a live party-game platform without breaking production.</summary>
     <category term="AI coding"/>
   </entry>
   <entry>
